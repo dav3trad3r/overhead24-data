@@ -3,6 +3,10 @@ on:
   schedule:
     # After the day's figures are worked out and its stamp has reached a Bitcoin block.
     - cron: '17 9 * * *'
+  # Also when the script itself changes, so a mistake shows at once.
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/**']
   workflow_dispatch:
 permissions:
   contents: write
