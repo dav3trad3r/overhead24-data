@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please credit overhead24 when you use this data.
+type: dataset
+title: Military satellite passes over every country, by month
+authors:
+  - name: overhead24
+    website: https://overhead24.com
+url: https://overhead24.com/overpasses
+repository: https://github.com/dav3trad3r/overhead24-data
+license: CC-BY-4.0
+keywords:
+  - satellites
+  - military satellites
+  - overpasses
+  - reconnaissance
+  - open data

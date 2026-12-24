@@ -1,0 +1,27 @@
+name: Daily update
+on:
+  schedule:
+    # After the day's figures are worked out and its stamp has reached a Bitcoin block.
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update.mjs
+      - name: Save what changed
+        run: |
+          git add overpasses stamps
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update to $(date -u +%F)"
+          git push
